@@ -1,0 +1,92 @@
+{
+  "name": "n8n workflow automation",
+  "description": "Self-host n8n in one click: your own workflow automation with its own Postgres database, a secure address and the editor in your browser.",
+  "runtime": "node",
+  "startup": "node start.mjs",
+  "database": true,
+  "mail": false,
+  "category": "Automation",
+  "author": "CMO_PARTNERS_REF",
+  "screenshot": "",
+  "demo": "",
+  "env": [
+    {
+      "name": "N8N_ENCRYPTION_KEY",
+      "description": "Optional, filled in for you: n8n makes a key on the first start and keeps it in the project's files. To set your own, use a long random string before you save any credentials, and never change it after.",
+      "secret": true
+    },
+    {
+      "name": "PUBLIC_URL",
+      "description": "Optional. Your own address for n8n, e.g. https://n8n.yourcompany.com, once the domain is added to the project. Empty: https://<project>.madebycmo.com.",
+      "secret": false
+    },
+    {
+      "name": "GENERIC_TIMEZONE",
+      "description": "Optional. Time zone for schedules, e.g. Europe/Oslo or America/New_York. Empty: n8n's default, America/New_York.",
+      "secret": false
+    }
+  ],
+  "asks": [
+    "Put n8n on our own domain, automate.ourcompany.com",
+    "Set the time zone for schedules to Europe/Oslo",
+    "Show me the n8n logs from the last hour"
+  ],
+  "seo": {
+    "audience_problem": "For small teams, agencies and founders who want n8n for their own automations without renting a server, installing Docker, setting up Postgres and HTTPS and keeping it all patched. One click gives a private n8n with its own Postgres database, a secure address and settings your AI agent can change.",
+    "use_cases": [
+      "Send new website leads to your CRM, Slack or Telegram",
+      "Sync orders, invoices or contacts between the tools your team uses",
+      "Run AI steps on incoming email, forms or documents",
+      "Receive webhooks from Stripe, GitHub or your own apps and act on them",
+      "Run scheduled reports and clean-up jobs every night"
+    ],
+    "why_built": "People search for how to self-host n8n because the guides start with a server: Docker, a reverse proxy, a certificate, Postgres, backups, updates. That is a day of work before the first workflow, and many people stop there. CMO Studio already gives every project HTTPS, a Postgres database with daily backups and settings in one place, so we packaged n8n to use all of it. You click Deploy, wait a few minutes for the first start, create the owner account and build workflows. Your data stays in your own database, in the region your organization chose.",
+    "replaces": "A VPS with Docker Compose that you set up and patch yourself; per-task pricing of hosted automation tools for in-house workflows.",
+    "limitations": "n8n is under the Sustainable Use License: use it for your own organization's workflows; offering n8n to your clients to build their own workflows needs a licence from n8n. The first start installs n8n and takes about 5 to 10 minutes; later restarts take a few minutes. One instance without queue mode or workers. The Code node runs JavaScript in n8n's internal runner; Python in the Code node needs n8n's separate runner image, which is not included. n8n says future versions will require its Docker image.",
+    "search_phrases": [
+      "self-host n8n",
+      "n8n hosting",
+      "deploy n8n",
+      "n8n one-click deploy",
+      "n8n with postgres",
+      "host n8n in europe",
+      "n8n on azure",
+      "n8n self hosted cloud"
+    ],
+    "after_deploy": [
+      "Open the project's address as soon as the start page is gone and create the owner account at once: the first person who opens it becomes the owner.",
+      "Optional: set GENERIC_TIMEZONE so schedules run on your local time.",
+      "Optional: add your own domain to the project and set PUBLIC_URL to it, so webhook addresses use your domain."
+    ]
+  },
+  "i18n": {
+    "uk": {
+      "name": "n8n: автоматизація процесів",
+      "description": "Власний n8n в один клік: автоматизації з власною базою Postgres, захищеною адресою і редактором у браузері.",
+      "asks": [
+        "Перенеси n8n на наш домен automate.ourcompany.com",
+        "Постав часовий пояс для розкладів Europe/Kyiv",
+        "Покажи логи n8n за останню годину"
+      ],
+      "env": {
+        "N8N_ENCRYPTION_KEY": "Необов'язково, заповнюється саме: n8n створює ключ під час першого запуску і зберігає його у файлах проєкту. Свій ключ ставте до того, як збережете перші облікові дані, і потім не змінюйте.",
+        "PUBLIC_URL": "Необов'язково. Ваша адреса для n8n, наприклад https://n8n.yourcompany.com, коли домен уже додано до проєкту. Порожньо: https://<проєкт>.madebycmo.com.",
+        "GENERIC_TIMEZONE": "Необов'язково. Часовий пояс для розкладів, наприклад Europe/Kyiv. Порожньо: типовий для n8n, America/New_York."
+      }
+    },
+    "nb": {
+      "name": "n8n arbeidsflyt-automatisering",
+      "description": "Egen n8n med ett klikk: automatiseringer med egen Postgres-database, sikker adresse og redigering i nettleseren.",
+      "asks": [
+        "Flytt n8n til vårt eget domene, automate.ourcompany.com",
+        "Sett tidssonen for tidsplaner til Europe/Oslo",
+        "Vis meg n8n-loggene fra den siste timen"
+      ],
+      "env": {
+        "N8N_ENCRYPTION_KEY": "Valgfritt, fylles ut for deg: n8n lager en nøkkel ved første oppstart og lagrer den i prosjektets filer. Vil du sette din egen, gjør det før du lagrer påloggingsdata, og endre den aldri etterpå.",
+        "PUBLIC_URL": "Valgfritt. Din egen adresse for n8n, f.eks. https://n8n.yourcompany.com, når domenet er lagt til prosjektet. Tom: https://<prosjekt>.madebycmo.com.",
+        "GENERIC_TIMEZONE": "Valgfritt. Tidssone for tidsplaner, f.eks. Europe/Oslo. Tom: n8n sin standard, America/New_York."
+      }
+    }
+  }
+}

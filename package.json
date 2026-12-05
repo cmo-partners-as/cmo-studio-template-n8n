@@ -1,0 +1,13 @@
+{
+  "name": "cmo-studio-template-n8n",
+  "version": "1.0.0",
+  "private": true,
+  "description": "n8n on CMO Studio: workflow automation with your own Postgres database.",
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs"
+  },
+  "dependencies": {
+    "n8n": "2.49.9"
+  }
+}
