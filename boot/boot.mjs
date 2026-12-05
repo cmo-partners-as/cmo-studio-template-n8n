@@ -142,26 +142,37 @@ export async function boot({ name, title, repoDir, inputs, salt = '', prepare, s
   const packed = path.join(cacheDir, `${key}.tgz`);
   mkdirSync(cacheDir, { recursive: true });
 
+  const fresh = () => { rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true }); };
   try {
     if (existsSync(path.join(work, '.ready'))) {
       log('Build found in', work);
-    } else if (existsSync(packed)) {
-      log('Unpacking the kept build', packed);
-      rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });
-      await run('tar', ['-xzf', packed, '-C', work]);
-      writeFileSync(path.join(work, '.ready'), key);
     } else {
-      log('First start of this version: installing and building. This takes a few minutes.');
-      rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });
-      const t0 = Date.now();
-      await prepare(work, data);
-      log(`Built in ${Math.round((Date.now() - t0) / 1000)} s. Keeping a packed copy for the next starts.`);
-      const tmp = `${packed}.${process.pid}.tmp`;
-      await run('tar', ['-czf', tmp, '-C', work, '.']);
-      renameSync(tmp, packed);
-      // Keep only this version: the project's files are shared space.
-      for (const f of readdirSync(cacheDir)) if (f !== path.basename(packed)) rmSync(path.join(cacheDir, f), { force: true, recursive: true });
-      log(`Packed copy: ${(statSync(packed).size / 1048576).toFixed(0)} MB`);
+      let ready = false;
+      if (existsSync(packed)) {
+        log('Unpacking the kept build', packed);
+        fresh();
+        try { await run('tar', ['-xzf', packed, '-C', work]); ready = true; }
+        catch (e) { log('The kept build could not be unpacked, building again:', e.message); rmSync(packed, { force: true }); }
+      }
+      if (!ready) {
+        log('First start of this version: installing and building. This takes a few minutes.');
+        fresh();
+        const t0 = Date.now();
+        await prepare(work, data);
+        log(`Built in ${Math.round((Date.now() - t0) / 1000)} s. Keeping a packed copy for the next starts.`);
+        const tmp = `${packed}.${process.pid}.tmp`;
+        try {
+          await run('tar', ['-czf', tmp, '-C', work, '.']);
+          renameSync(tmp, packed);
+          // Keep only this version: the project's files are shared space.
+          for (const f of readdirSync(cacheDir)) if (f !== path.basename(packed)) rmSync(path.join(cacheDir, f), { force: true, recursive: true });
+          log(`Packed copy: ${(statSync(packed).size / 1048576).toFixed(0)} MB`);
+        } catch (e) {
+          // No room to keep a copy: the app still starts, and the next start builds again.
+          log('Could not keep a packed copy:', e.message);
+          rmSync(tmp, { force: true });
+        }
+      }
       writeFileSync(path.join(work, '.ready'), key);
     }
   } catch (e) {
@@ -172,8 +183,9 @@ export async function boot({ name, title, repoDir, inputs, salt = '', prepare, s
   }
 
   // 3. Hand the port over to the app.
-  await new Promise((ok) => holder.close(ok));
-  holder.closeAllConnections?.();
+  const closed = new Promise((ok) => holder.close(ok));
+  holder.closeAllConnections();
+  await closed;
   const s = await start(work, data, port);
   log('Starting', title);
   const child = spawn(s.cmd, s.args, { cwd: s.cwd, env: { ...process.env, ...s.env }, stdio: 'inherit' });
