@@ -1,8 +1,9 @@
 {
   "name": "n8n workflow automation",
   "description": "Self-host n8n in one click: your own workflow automation with its own Postgres database, a secure address and the editor in your browser.",
-  "runtime": "node",
-  "startup": "node start.mjs",
+  "runtime": "docker",
+  "port": 5678,
+  "size": "medium",
   "database": true,
   "mail": false,
   "category": "Automation",
@@ -12,8 +13,9 @@
   "env": [
     {
       "name": "N8N_ENCRYPTION_KEY",
-      "description": "Optional, filled in for you: n8n makes a key on the first start and keeps it in the project's files. To set your own, use a long random string before you save any credentials, and never change it after.",
-      "secret": true
+      "description": "Made for you at the deploy: a random key that encrypts saved credentials. Keep it: with another key n8n cannot read the credentials saved before.",
+      "secret": true,
+      "generate": true
     },
     {
       "name": "PUBLIC_URL",
@@ -40,9 +42,9 @@
       "Receive webhooks from Stripe, GitHub or your own apps and act on them",
       "Run scheduled reports and clean-up jobs every night"
     ],
-    "why_built": "People search for how to self-host n8n because the guides start with a server: Docker, a reverse proxy, a certificate, Postgres, backups, updates. That is a day of work before the first workflow, and many people stop there. CMO Studio already gives every project HTTPS, a Postgres database with daily backups and settings in one place, so we packaged n8n to use all of it. You click Deploy, wait a few minutes for the first start, create the owner account and build workflows. Your data stays in your own database, in the region your organization chose.",
+    "why_built": "People search for how to self-host n8n because the guides start with a server: Docker, a reverse proxy, a certificate, Postgres, backups, updates. That is a day of work before the first workflow, and many people stop there. CMO Studio already gives every project HTTPS, a Postgres database with daily backups and settings in one place, so we packaged n8n's official Docker image to use all of it. You click Deploy, wait a few minutes while the image is built, create the owner account and build workflows. Your data stays in your own database, in the region your organization chose.",
     "replaces": "A VPS with Docker Compose that you set up and patch yourself; per-task pricing of hosted automation tools for in-house workflows.",
-    "limitations": "n8n is under the Sustainable Use License: use it for your own organization's workflows; offering n8n to your clients to build their own workflows needs a licence from n8n. The first start installs n8n and takes about 5 to 10 minutes; later restarts take a few minutes. One instance without queue mode or workers. The Code node runs JavaScript in n8n's internal runner; Python in the Code node needs n8n's separate runner image, which is not included. n8n says future versions will require its Docker image.",
+    "limitations": "n8n is under the Sustainable Use License: use it for your own organization's workflows; offering n8n to your clients to build their own workflows needs a licence from n8n. One n8n instance, without queue mode or workers. The Code node runs JavaScript in n8n's internal runner; Python in the Code node needs n8n's separate runner image, which is not included.",
     "search_phrases": [
       "self-host n8n",
       "n8n hosting",
@@ -54,7 +56,7 @@
       "n8n self hosted cloud"
     ],
     "after_deploy": [
-      "Open the project's address as soon as the start page is gone and create the owner account at once: the first person who opens it becomes the owner.",
+      "Open the project's address as soon as the deploy is done and create the owner account at once: the first person who opens it becomes the owner.",
       "Optional: set GENERIC_TIMEZONE so schedules run on your local time.",
       "Optional: add your own domain to the project and set PUBLIC_URL to it, so webhook addresses use your domain."
     ]
@@ -69,7 +71,7 @@
         "Покажи логи n8n за останню годину"
       ],
       "env": {
-        "N8N_ENCRYPTION_KEY": "Необов'язково, заповнюється саме: n8n створює ключ під час першого запуску і зберігає його у файлах проєкту. Свій ключ ставте до того, як збережете перші облікові дані, і потім не змінюйте.",
+        "N8N_ENCRYPTION_KEY": "Створюється саме під час запуску: випадковий ключ, яким шифруються збережені облікові дані. Не змінюйте його: з іншим ключем n8n не прочитає облікові дані, збережені раніше.",
         "PUBLIC_URL": "Необов'язково. Ваша адреса для n8n, наприклад https://n8n.yourcompany.com, коли домен уже додано до проєкту. Порожньо: https://<проєкт>.madebycmo.com.",
         "GENERIC_TIMEZONE": "Необов'язково. Часовий пояс для розкладів, наприклад Europe/Kyiv. Порожньо: типовий для n8n, America/New_York."
       }
@@ -83,7 +85,7 @@
         "Vis meg n8n-loggene fra den siste timen"
       ],
       "env": {
-        "N8N_ENCRYPTION_KEY": "Valgfritt, fylles ut for deg: n8n lager en nøkkel ved første oppstart og lagrer den i prosjektets filer. Vil du sette din egen, gjør det før du lagrer påloggingsdata, og endre den aldri etterpå.",
+        "N8N_ENCRYPTION_KEY": "Lages for deg ved publisering: en tilfeldig nøkkel som krypterer lagrede påloggingsdata. Behold den: med en annen nøkkel kan n8n ikke lese påloggingsdata som er lagret før.",
         "PUBLIC_URL": "Valgfritt. Din egen adresse for n8n, f.eks. https://n8n.yourcompany.com, når domenet er lagt til prosjektet. Tom: https://<prosjekt>.madebycmo.com.",
         "GENERIC_TIMEZONE": "Valgfritt. Tidssone for tidsplaner, f.eks. Europe/Oslo. Tom: n8n sin standard, America/New_York."
       }
