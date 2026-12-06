@@ -18,6 +18,17 @@
       "generate": true
     },
     {
+      "name": "ADMIN_PASSWORD",
+      "description": "Made for you at the deploy: the password of the owner account, which n8n creates at its first start, so nobody else can claim a new n8n. Change it later in n8n.",
+      "secret": true,
+      "generate": true
+    },
+    {
+      "name": "ADMIN_EMAIL",
+      "description": "Optional. The email of the owner account made at the first start. Empty: admin@<project>.madebycmo.com. Change it later in n8n.",
+      "secret": false
+    },
+    {
       "name": "PUBLIC_URL",
       "description": "Optional. Your own address for n8n, e.g. https://n8n.yourcompany.com, once the domain is added to the project. Empty: https://<project>.madebycmo.com.",
       "secret": false
@@ -42,7 +53,7 @@
       "Receive webhooks from Stripe, GitHub or your own apps and act on them",
       "Run scheduled reports and clean-up jobs every night"
     ],
-    "why_built": "People search for how to self-host n8n because the guides start with a server: Docker, a reverse proxy, a certificate, Postgres, backups, updates. That is a day of work before the first workflow, and many people stop there. CMO Studio already gives every project HTTPS, a Postgres database with daily backups and settings in one place, so we packaged n8n's official Docker image to use all of it. You click Deploy, wait a few minutes while the image is built, create the owner account and build workflows. Your data stays in your own database, in the region your organization chose.",
+    "why_built": "People search for how to self-host n8n because the guides start with a server: Docker, a reverse proxy, a certificate, Postgres, backups, updates. That is a day of work before the first workflow, and many people stop there. CMO Studio already gives every project HTTPS, a Postgres database with daily backups and settings in one place, so we packaged n8n's official Docker image to use all of it. You click Deploy, wait a few minutes while the image is built, sign in with the login from the project's Variables and build workflows. Your data stays in your own database, in the region your organization chose.",
     "replaces": "A VPS with Docker Compose that you set up and patch yourself; per-task pricing of hosted automation tools for in-house workflows.",
     "limitations": "n8n is under the Sustainable Use License: use it for your own organization's workflows; offering n8n to your clients to build their own workflows needs a licence from n8n. One n8n instance, without queue mode or workers. The Code node runs JavaScript in n8n's internal runner; Python in the Code node needs n8n's separate runner image, which is not included.",
     "search_phrases": [
@@ -56,7 +67,7 @@
       "n8n self hosted cloud"
     ],
     "after_deploy": [
-      "Open the project's address as soon as the deploy is done and create the owner account at once: the first person who opens it becomes the owner.",
+      "Open the project's address and sign in: the email is ADMIN_EMAIL (empty: admin@<project>.madebycmo.com) and the password is in the project's Variables: ADMIN_PASSWORD.",
       "Optional: set GENERIC_TIMEZONE so schedules run on your local time.",
       "Optional: add your own domain to the project and set PUBLIC_URL to it, so webhook addresses use your domain."
     ]
@@ -72,6 +83,8 @@
       ],
       "env": {
         "N8N_ENCRYPTION_KEY": "Створюється саме під час запуску: випадковий ключ, яким шифруються збережені облікові дані. Не змінюйте його: з іншим ключем n8n не прочитає облікові дані, збережені раніше.",
+        "ADMIN_PASSWORD": "Створюється саме під час запуску: пароль облікового запису власника, який n8n створює під час першого старту, щоб новий n8n ніхто інший не захопив. Пізніше його можна змінити в n8n.",
+        "ADMIN_EMAIL": "Необов'язково. Email облікового запису власника, що створюється під час першого старту. Порожньо: admin@<проєкт>.madebycmo.com. Пізніше його можна змінити в n8n.",
         "PUBLIC_URL": "Необов'язково. Ваша адреса для n8n, наприклад https://n8n.yourcompany.com, коли домен уже додано до проєкту. Порожньо: https://<проєкт>.madebycmo.com.",
         "GENERIC_TIMEZONE": "Необов'язково. Часовий пояс для розкладів, наприклад Europe/Kyiv. Порожньо: типовий для n8n, America/New_York."
       }
@@ -86,6 +99,8 @@
       ],
       "env": {
         "N8N_ENCRYPTION_KEY": "Lages for deg ved publisering: en tilfeldig nøkkel som krypterer lagrede påloggingsdata. Behold den: med en annen nøkkel kan n8n ikke lese påloggingsdata som er lagret før.",
+        "ADMIN_PASSWORD": "Lages for deg ved publisering: passordet til eierkontoen, som n8n lager ved første oppstart, slik at ingen andre kan ta over en ny n8n. Du kan endre det senere i n8n.",
+        "ADMIN_EMAIL": "Valgfritt. E-posten til eierkontoen som lages ved første oppstart. Tom: admin@<prosjekt>.madebycmo.com. Du kan endre den senere i n8n.",
         "PUBLIC_URL": "Valgfritt. Din egen adresse for n8n, f.eks. https://n8n.yourcompany.com, når domenet er lagt til prosjektet. Tom: https://<prosjekt>.madebycmo.com.",
         "GENERIC_TIMEZONE": "Valgfritt. Tidssone for tidsplaner, f.eks. Europe/Oslo. Tom: n8n sin standard, America/New_York."
       }
