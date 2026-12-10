@@ -8,8 +8,8 @@
   "mail": false,
   "category": "Automation",
   "author": "mhemrwq7",
-  "screenshot": "",
-  "demo": "",
+  "screenshot": "https://raw.githubusercontent.com/cmo-partners-as/cmo-studio-template-n8n/main/screenshot.png",
+  "demo": "https://n8n.madebycmo.com",
   "env": [
     {
       "name": "N8N_ENCRYPTION_KEY",
