@@ -1,0 +1,22 @@
+{
+  "name": "Website lead to CRM",
+  "nodes": [
+    {"parameters": {"httpMethod": "POST", "path": "new-lead", "options": {}}, "name": "New website lead", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0], "webhookId": "5b1d3c1e-7a2b-4f39-9d6e-2a1f0c3e8b11"},
+    {"parameters": {"assignments": {"assignments": [
+      {"id": "a1", "name": "name", "value": "={{ $json.body.name }}", "type": "string"},
+      {"id": "a2", "name": "email", "value": "={{ $json.body.email }}", "type": "string"},
+      {"id": "a3", "name": "budget", "value": "={{ $json.body.budget }}", "type": "number"}
+    ]}, "options": {}}, "name": "Clean up fields", "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [240, 0]},
+    {"parameters": {"conditions": {"options": {"caseSensitive": true, "leftValue": "", "typeValidation": "loose"}, "conditions": [
+      {"id": "c1", "leftValue": "={{ $json.budget }}", "rightValue": 1000, "operator": {"type": "number", "operation": "gte"}}
+    ], "combinator": "and"}, "options": {}}, "name": "Budget 1000+?", "type": "n8n-nodes-base.if", "typeVersion": 2, "position": [480, 0]},
+    {"parameters": {"method": "POST", "url": "https://crm.example.com/api/deals", "sendBody": true, "bodyParameters": {"parameters": [{"name": "name", "value": "={{ $json.name }}"}, {"name": "email", "value": "={{ $json.email }}"}]}, "options": {}}, "name": "Create deal in CRM", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [740, -120]},
+    {"parameters": {"method": "POST", "url": "https://newsletter.example.com/api/subscribers", "sendBody": true, "bodyParameters": {"parameters": [{"name": "email", "value": "={{ $json.email }}"}]}, "options": {}}, "name": "Add to newsletter", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [740, 120]}
+  ],
+  "connections": {
+    "New website lead": {"main": [[{"node": "Clean up fields", "type": "main", "index": 0}]]},
+    "Clean up fields": {"main": [[{"node": "Budget 1000+?", "type": "main", "index": 0}]]},
+    "Budget 1000+?": {"main": [[{"node": "Create deal in CRM", "type": "main", "index": 0}], [{"node": "Add to newsletter", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"}
+}
